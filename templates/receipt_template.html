@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Чек {{ invoice_id }}</title>
+<style>
+  body {
+    font-family: 'DejaVu Sans', 'Roboto', Arial, sans-serif;
+    padding: 30px;
+    color: #222;
+  }
+  h1 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  .meta {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 25px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+    table-layout: fixed;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 10px;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    font-size: 15px;
+  }
+  th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+  }
+  .total {
+    text-align: right;
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+  <h1>Чек / Receipt</h1>
+  <p class="meta">Номер чека: {{ invoice_id }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 50%;">Товар</th>
+        <th style="width: 16%;">Цена</th>
+        <th style="width: 16%;">Кол-во</th>
+        <th style="width: 18%;">Сумма</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ product }}</td>
+        <td>{{ price }}</td>
+        <td>{{ qty }}</td>
+        <td>{{ total }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="total">Итого: {{ total }} ₽</p>
+</body>
+</html>
